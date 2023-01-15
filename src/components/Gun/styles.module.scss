@@ -1,0 +1,12 @@
+.gun {
+  position: absolute;
+  top: 0%;
+  left: 50%;
+  width: 20px;
+  transform: translate(-50%, 0);
+  height: 20px;
+  display: flex;
+  border: 1px solid violet;
+  background-color: violet;
+  transition: all 0.1s;
+}
