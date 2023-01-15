@@ -14,12 +14,6 @@
     "no-underscore-dangle": "off",
     "class-methods-use-this": "off",
     "prefer-destructuring": ["error", { "object": true, "array": false }],
-    "no-unused-vars": ["error", { "argsIgnorePattern": "req|res|next|val" }],
-    "rxjs/no-async-subscribe": "warn",
-    "rxjs/no-ignored-observable": "warn",
-    "rxjs/no-ignored-subscription": "warn",
-    "rxjs/no-nested-subscribe": "warn",
-    "rxjs/no-unbound-methods": "warn",
-    "rxjs/throw-error": "warn"
+    "no-unused-vars": ["error", { "argsIgnorePattern": "req|res|next|val" }]
   }
 }
