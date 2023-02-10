@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { interval, of, fromEvent, concat } from 'rxjs';
 import { combineLatestWith, map, take, takeUntil, withLatestFrom } from 'rxjs/operators';
+import { Coordinates } from '../../types';
 
 export interface BallInterface {
   angle: number;
   destroy: (id: string) => void;
   id: string;
+  initPosition: Coordinates;
 }
-
-type setStateFunctionCallback = (oldPos: { x: number; y: number }) => void;
-// type setPositionType = (callback: setStateFunctionCallback) => void
 
 const moveBall = (
   setPosition: React.Dispatch<
@@ -20,36 +19,20 @@ const moveBall = (
   >,
   angle: number
 ) =>
-  interval(1000).pipe(
+  interval(100).pipe(
     map(() =>
       setPosition(oldPos => ({
-        x: oldPos.x + 10 * Math.cos(angle),
-        y: oldPos.y + 10 * Math.sin(angle),
+        x: oldPos.x + 10 * Math.sin(angle * (Math.PI / 180)),
+        y: oldPos.y - 10 * Math.cos(angle * (Math.PI / 180)),
       }))
     ),
-    take(50)
+    take(500)
   );
 
-const Ball = ({ angle, destroy, id }: BallInterface) => {
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-
+const Ball = ({ angle, destroy, id, initPosition }: BallInterface) => {
+  const [position, setPosition] = useState(initPosition);
+  console.log(initPosition, angle, Math.sin(angle * (Math.PI / 180)), Math.cos(angle * (Math.PI / 180)), 'ball');
   useEffect(() => {
-    const ball = of({ x: 0, y: 0 });
-    const mouseClick = fromEvent(document, 'click');
-
-    // const subscription = interval(1000)
-    //   .pipe(
-    //     withLatestFrom(
-    //       ball.pipe(
-    //         map(pos => ({
-    //           x: pos.x + 5 * Math.cos(angle),
-    //           y: pos.y + 5 * Math.sin(angle),
-    //         })),
-    //         take(100)
-    //         // takeUntil(mouseClick)
-    //       )
-    //     )
-    //   )
     const subscription = moveBall(setPosition, angle).subscribe(pos => {});
 
     return () => {
@@ -58,7 +41,7 @@ const Ball = ({ angle, destroy, id }: BallInterface) => {
     };
   }, []);
 
-  return <div style={{ position: 'absolute', left: position.x, top: position.y }}>Ball</div>;
+  return <div style={{ position: 'fixed', left: position.x, top: position.y }}>Ball</div>;
 };
 
 export default Ball;

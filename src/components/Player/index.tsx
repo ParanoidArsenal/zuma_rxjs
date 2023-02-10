@@ -17,21 +17,11 @@ export const getPlayerAngle = (userCoordinates: Coordinates) =>
     throttleTime(25),
     map(event => Math.atan2(event.pageX - userCoordinates.x, -(event.pageY - userCoordinates.y)) * (180 / Math.PI))
   );
-// const getPlayerPosition = () => player$.asObservable();
 
 const Player = (props: PlayerInterface) => {
   const playerRef = useRef<HTMLDivElement>(null);
 
   const [angle, setAngle] = useState<number>(0);
-
-  // useEffect(() => {
-  //   const subscription = player$.subscribe(e => {
-  //     let angle = Math.atan2(e.pageX - boxCenter.x, -(e.pageY - boxCenter.y)) * (180 / Math.PI);
-  //   });
-  //   return () => {
-  //     subscription.unsubscribe();
-  //   };
-  // }, []);
 
   useEffect(() => {
     if (!playerRef.current) return;
@@ -55,7 +45,7 @@ const Player = (props: PlayerInterface) => {
       playerMovementSubscription.unsubscribe();
     };
   }, []);
-
+  // console.log(angle);
   return (
     <div ref={playerRef} className={styles.player} style={{ transform: `rotate(${angle}deg)` }}>
       <Gun angle={angle} />
