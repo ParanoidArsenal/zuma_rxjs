@@ -17,17 +17,20 @@ export const GameDeckContextProviderComponent: FunctionComponent<GameDeckContext
   const [balls, setBalls] = useState<BallInterface[]>([]);
 
   const makeShot = (initPosition: Coordinates, angle: number) => {
-    let updatedBalls = [...balls];
     const id = nanoid();
-    updatedBalls.push({
-      angle,
-      initPosition,
-      id,
-      destroy: (id: string) => {
-        setBalls(currentBalls => currentBalls.filter(ball => ball.id !== id));
-      },
+    setBalls(oldBalls => {
+      let updatedBalls = [...oldBalls];
+      updatedBalls.push({
+        angle,
+        initPosition,
+        id,
+        destroy: (id: string) => {
+          setBalls(currentBalls => currentBalls.filter(ball => ball.id !== id));
+        },
+      });
+      return updatedBalls;
     });
-    setBalls(updatedBalls);
+    // setBalls(updatedBalls);
   };
 
   return (

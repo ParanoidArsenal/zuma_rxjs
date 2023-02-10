@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { interval, of, fromEvent, concat } from 'rxjs';
 import { combineLatestWith, map, take, takeUntil, withLatestFrom } from 'rxjs/operators';
 import { Coordinates } from '../../types';
+import styles from './styles.module.scss';
 
 export interface BallInterface {
   angle: number;
@@ -31,7 +32,6 @@ const moveBall = (
 
 const Ball = ({ angle, destroy, id, initPosition }: BallInterface) => {
   const [position, setPosition] = useState(initPosition);
-  console.log(initPosition, angle, Math.sin(angle * (Math.PI / 180)), Math.cos(angle * (Math.PI / 180)), 'ball');
   useEffect(() => {
     const subscription = moveBall(setPosition, angle).subscribe(pos => {});
 
@@ -41,7 +41,7 @@ const Ball = ({ angle, destroy, id, initPosition }: BallInterface) => {
     };
   }, []);
 
-  return <div style={{ position: 'fixed', left: position.x, top: position.y }}>Ball</div>;
+  return <div className={styles.ball} style={{ left: position.x, top: position.y }} />;
 };
 
 export default Ball;

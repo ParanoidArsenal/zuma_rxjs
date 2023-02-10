@@ -1,7 +1,7 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { nanoid } from 'nanoid';
 import Ball, { BallInterface } from '../Ball';
-import { fromEvent, Subject, pipe } from 'rxjs';
+import { fromEvent, Subject, pipe, map } from 'rxjs';
 import { getPlayerAngle } from '../Player';
 
 import styles from './styles.module.scss';
@@ -12,20 +12,6 @@ interface GunInterface {
 }
 
 const Gun = ({ angle }: GunInterface) => {
-  // const [balls, setBalls] = useState<BallInterface[]>([]);
-
-  // const makeShot = () => {
-  //   let updatedBalls = [...balls];
-  //   const id = nanoid();
-  //   updatedBalls.push({
-  //     angle,
-  //     id,
-  //     destroy: (id: string) => {
-  //       setBalls(currentBalls => currentBalls.filter(ball => ball.id !== id));
-  //     },
-  //   });
-  //   setBalls(updatedBalls);
-  // };
   const gunRef = useRef<HTMLDivElement>(null);
   const { makeShot } = useGameDeckContext();
 
@@ -41,12 +27,17 @@ const Gun = ({ angle }: GunInterface) => {
     return boxCenter;
   }, []);
 
+  useEffect(() => {
+    const click$ = fromEvent(document, 'click');
+    const subscription = click$.pipe(map(() => makeShot(getPosition(), angle))).subscribe();
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, [angle]);
+
   return (
     <>
-      <div ref={gunRef} className={styles.gun} onClick={() => makeShot(getPosition(), angle)}></div>
-      {/* {balls.map(({ angle: ballAngle, destroy, id }) => (
-        <Ball angle={ballAngle} destroy={destroy} id={id} />
-      ))} */}
+      <div ref={gunRef} className={styles.gun}></div>
     </>
   );
 };

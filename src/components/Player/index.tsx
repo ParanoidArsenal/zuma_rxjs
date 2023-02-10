@@ -45,7 +45,6 @@ const Player = (props: PlayerInterface) => {
       playerMovementSubscription.unsubscribe();
     };
   }, []);
-  // console.log(angle);
   return (
     <div ref={playerRef} className={styles.player} style={{ transform: `rotate(${angle}deg)` }}>
       <Gun angle={angle} />
