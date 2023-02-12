@@ -8,4 +8,10 @@
   display: flex;
   border: 1px solid violet;
   transition: all 0.1s;
+  &__nextColorIndicator {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 }
