@@ -43,7 +43,7 @@ const Gun = ({ angle, onMakeShot, nextColor }: GunInterface) => {
     return () => {
       subscription.unsubscribe();
     };
-  }, [angle]);
+  }, [angle, nextColor]);
 
   return <div ref={gunRef} className={styles.gun}></div>;
 };

@@ -40,8 +40,8 @@ const Player = () => {
   }, []);
 
   const getNextBallColor = useCallback(() => {
-    const nextColor = getRandomColor();
-    setNextColor(nextColor);
+    const color = getRandomColor();
+    setNextColor(color);
   }, []);
 
   return (
