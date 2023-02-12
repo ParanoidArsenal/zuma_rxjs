@@ -20,7 +20,6 @@ export const GameDeckContextProviderComponent: FunctionComponent<GameDeckContext
   const makeShot = (initPosition: Coordinates, angle: number, color?: Colors) => {
     const id = nanoid();
     const ballColor = color ? color : getRandomColor();
-    console.log(ballColor);
     setBalls(oldBalls => {
       let updatedBalls = [...oldBalls];
       updatedBalls.push({

@@ -1,5 +1,6 @@
 import React from 'react';
 import { GameDeckContextProviderComponent } from '../../contexts/GameDeckContext';
+import Path from '../Path';
 import Player from '../Player';
 import styles from './styles.module.scss';
 
@@ -9,6 +10,7 @@ const GameDeck = (props: GameDeckInterface) => {
   return (
     <GameDeckContextProviderComponent>
       <div className={styles.gameDeck}>
+        <Path />
         <Player />
       </div>
     </GameDeckContextProviderComponent>

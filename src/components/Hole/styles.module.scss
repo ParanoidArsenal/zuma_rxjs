@@ -1,0 +1,12 @@
+$holeSize: 30px;
+$color: rgb(35, 34, 34);
+.hole {
+  width: $holeSize;
+  height: $holeSize;
+  border-radius: 50%;
+  // transform: translate(-50%, 0);
+  display: flex;
+  border: 1px solid $color;
+  background-color: $color;
+  transition: all 0.1s;
+}
