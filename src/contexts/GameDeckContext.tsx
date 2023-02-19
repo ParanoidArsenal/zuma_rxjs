@@ -1,8 +1,9 @@
 import { createContext, FunctionComponent, useCallback, useContext, useEffect, useState } from 'react';
 import { nanoid } from 'nanoid';
-import Ball, { BallInterface } from '../components/Ball';
+import Ball from '../components/Ball';
 import { Colors, Coordinates } from '../types';
 import { getRandomColor } from '../utils/random';
+import Cannonball, { CannonballInterface, CannonballLogicInterface } from '../components/Cannonball';
 
 export type GameDeckContextType = {
   makeShot: (initPosition: Coordinates, angle: number, color?: Colors) => void;
@@ -15,7 +16,7 @@ interface GameDeckContextProviderProps {
 }
 
 export const GameDeckContextProviderComponent: FunctionComponent<GameDeckContextProviderProps> = ({ children }) => {
-  const [balls, setBalls] = useState<BallInterface[]>([]);
+  const [balls, setBalls] = useState<CannonballLogicInterface[]>([]);
 
   const makeShot = (initPosition: Coordinates, angle: number, color?: Colors) => {
     const id = nanoid();
@@ -39,7 +40,7 @@ export const GameDeckContextProviderComponent: FunctionComponent<GameDeckContext
     <GameDeckContext.Provider value={{ makeShot }}>
       <>{children}</>
       {balls.map(({ angle: ballAngle, destroy, id, initPosition, color }) => (
-        <Ball angle={ballAngle} destroy={destroy} id={id} initPosition={initPosition} color={color} />
+        <Cannonball Cmp={Ball} angle={ballAngle} destroy={destroy} id={id} initPosition={initPosition} color={color} />
       ))}
     </GameDeckContext.Provider>
   );
