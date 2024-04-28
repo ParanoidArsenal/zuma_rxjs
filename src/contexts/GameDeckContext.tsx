@@ -5,7 +5,7 @@ import { Colors, Coordinates } from '../types';
 import { getRandomColor } from '../utils/random';
 import Cannonball, { CannonballInterface, CannonballLogicInterface } from '../components/Cannonball';
 import { globalTick$ } from '../services/GlobalTick';
-import { combineLatestWith, map, take, takeUntil, withLatestFrom } from 'rxjs/operators';
+import { bufferCount, combineLatestWith, map, mergeMap, take, takeUntil, withLatestFrom } from 'rxjs/operators';
 
 export type GameDeckContextType = {
   makeShot: (initPosition: Coordinates, angle: number, color?: Colors) => void;
@@ -38,9 +38,63 @@ const moveCannonball = (
     take(5000)
   );
 
+const spawnCoordinates: Coordinates = { x: 90, y: 45 };
+const destroyCoordinates: Coordinates = { x: 290, y: 45 };
+
 export const GameDeckContextProviderComponent: FunctionComponent<GameDeckContextProviderProps> = ({ children }) => {
   const [cannonballs, setCannonballs] = useState<CannonballLogicInterface[]>([]);
   const [targetBalls, setTargetBalls] = useState<CannonballLogicInterface[]>([]);
+
+  useEffect(() => {
+    const subscription = globalTick$
+      .pipe(
+        bufferCount(20),
+        map(() => {
+          const id = nanoid();
+
+          const destroy = () => {
+            console.log('destroy target ball!!!');
+            setTargetBalls(targetBall => targetBall.filter(ball => ball.id !== id));
+          };
+
+          console.log('here');
+          globalTick$.pipe(take(780)).subscribe({ complete: destroy });
+
+          setTargetBalls(targetBalls => [
+            ...targetBalls,
+            { color: Colors.red, angle: 90, destroy, id, position: spawnCoordinates },
+          ]);
+        })
+      )
+      .subscribe();
+
+    return () => {
+      subscription.unsubscribe();
+      console.log('unsubscribe');
+    };
+  }, []);
+
+  useEffect(() => {
+    const subscription = globalTick$
+      .pipe(
+        map(() => {
+          setTargetBalls(targetBalls =>
+            targetBalls.map(targetBall => ({
+              ...targetBall,
+              position: {
+                x: targetBall.position.x + 1 * Math.sin(targetBall.angle * (Math.PI / 180)),
+                y: targetBall.position.y - 1 * Math.cos(targetBall.angle * (Math.PI / 180)),
+              },
+            }))
+          );
+        })
+      )
+      .subscribe();
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
 
   useEffect(() => {
     const subscription = globalTick$
@@ -56,7 +110,6 @@ export const GameDeckContextProviderComponent: FunctionComponent<GameDeckContext
             }))
           );
         })
-        // take(5000)
       )
       .subscribe();
 
@@ -94,6 +147,9 @@ export const GameDeckContextProviderComponent: FunctionComponent<GameDeckContext
     <GameDeckContext.Provider value={{ makeShot }}>
       <>{children}</>
       {cannonballs.map(({ angle: ballAngle, destroy, id, color, position }) => (
+        <Cannonball Cmp={Ball} angle={ballAngle} destroy={destroy} id={id} color={color} position={position} />
+      ))}
+      {targetBalls.map(({ angle: ballAngle, destroy, id, color, position }) => (
         <Cannonball Cmp={Ball} angle={ballAngle} destroy={destroy} id={id} color={color} position={position} />
       ))}
     </GameDeckContext.Provider>
