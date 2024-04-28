@@ -1,5 +1,11 @@
 {
-  "extends": ["airbnb", "prettier"],
+  "parser": "@typescript-eslint/parser",
+  "parserOptions": {
+    "ecmaVersion": 2019
+    // project: join(__dirname, './tsconfig.json'),
+    // sourceType: 'module',
+  },
+  "extends": ["airbnb", "prettier", "plugin:@typescript-eslint/recommended"],
   "plugins": ["prettier", "rxjs"],
   "rules": {
     "prettier/prettier": "error",
