@@ -36,7 +36,7 @@ const Gun = ({ angle, onMakeShot, nextColor }: GunInterface) => {
       .pipe(
         map(() => {
           makeShot(getPosition(), angle, nextColor);
-          onMakeShot && onMakeShot();
+          onMakeShot?.();
         })
       )
       .subscribe();
