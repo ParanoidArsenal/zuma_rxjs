@@ -1,10 +1,7 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { interval, of, fromEvent, concat } from 'rxjs';
-import { combineLatestWith, map, take, takeUntil, withLatestFrom } from 'rxjs/operators';
-import { globalTick$ } from '../../services/GlobalTick';
+import React, { useMemo } from 'react';
 import { Colors, Coordinates } from '../../types';
 import { BallInterface } from '../Ball';
-import styles from './styles.module.scss';
+// import styles from './styles.module.scss';
 
 export const VELOCITY = 5;
 

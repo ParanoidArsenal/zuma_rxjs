@@ -1,10 +1,15 @@
 import React, { useRef } from 'react';
 import styles from './styles.module.scss';
+import cn from 'classnames';
 
-interface HoleInterface {}
+interface HoleInterface {
+  className?: string;
+}
 
-const Hole = React.forwardRef<HTMLDivElement>((props, ref) => {
-  return <div ref={ref} className={styles.hole} />;
+type DivProps = Omit<React.DetailedHTMLProps<React.HTMLAttributes<HTMLDivElement>, HTMLDivElement>, 'ref'>;
+
+const Hole = React.forwardRef<HTMLDivElement, HoleInterface & DivProps>(({ className, ...props }, ref) => {
+  return <div {...props} ref={ref} className={cn(styles.hole, className)} />;
 });
 
-export default React.memo(Hole);
+export default React.memo(Hole) as typeof Hole;

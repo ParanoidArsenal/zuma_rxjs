@@ -5,7 +5,8 @@
     // project: join(__dirname, './tsconfig.json'),
     // sourceType: 'module',
   },
-  "extends": ["airbnb", "prettier", "plugin:@typescript-eslint/recommended"],
+  // "extends": ["airbnb", "prettier"],
+  "extends": ["prettier"],
   "plugins": ["prettier", "rxjs"],
   "rules": {
     "prettier/prettier": "error",
@@ -18,9 +19,11 @@
     "no-param-reassign": "off",
     "no-return-await": "off",
     "no-underscore-dangle": "off",
+    "react/function-component-definition": "off",
+    "react/jsx-filename-extension": "off",
     "class-methods-use-this": "off",
     "prefer-destructuring": ["error", { "object": true, "array": false }],
-    "no-unused-vars": ["error", { "argsIgnorePattern": "req|res|next|val" }],
-    "import/no-extraneous-dependencies": ["error", { "devDependencies": true }]
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "req|res|next|val" }]
+    // "import/no-extraneous-dependencies": ["error", { "devDependencies": true }]
   }
 }

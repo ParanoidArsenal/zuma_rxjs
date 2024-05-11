@@ -1,5 +1,6 @@
 $holeSize: 30px;
-$color: rgb(35, 34, 34);
+// $color: rgb(35, 34, 34);
+$color: rgb(255, 255, 255);
 .hole {
   width: $holeSize;
   height: $holeSize;
@@ -9,4 +10,5 @@ $color: rgb(35, 34, 34);
   border: 1px solid $color;
   background-color: $color;
   transition: all 0.1s;
+  box-sizing: border-box;
 }
