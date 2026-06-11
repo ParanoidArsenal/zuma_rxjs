@@ -1,13 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { interval, of, fromEvent, concat } from 'rxjs';
-import { combineLatestWith, map, take, takeUntil, withLatestFrom } from 'rxjs/operators';
-import { globalTick$ } from '../../services/GlobalTick';
-import { Colors, Coordinates } from '../../types';
+import React, { useEffect, useRef } from 'react';
 import { Collider } from '../../interfaces/Collider';
 
 import styles from './styles.module.scss';
-
-export const VELOCITY = 5;
 
 export interface BallInterface {
   x: number;

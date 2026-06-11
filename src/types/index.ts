@@ -9,3 +9,7 @@ export enum Colors {
   yellow = 'sandybrown',
   aqua = 'darkcyan',
 }
+
+export interface PathNode {
+  coordinates: Coordinates;
+}
