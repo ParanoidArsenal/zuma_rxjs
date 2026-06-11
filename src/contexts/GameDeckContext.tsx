@@ -6,6 +6,10 @@ import { getRandomColor } from '../utils/random';
 import Cannonball, { CannonballInterface, CannonballLogicInterface } from '../components/Cannonball';
 import { globalTick$ } from '../services/GlobalTick';
 import { bufferCount, combineLatestWith, map, mergeMap, take, takeUntil, withLatestFrom } from 'rxjs/operators';
+import { PATH_NODES } from '../constants';
+import { MovementCalcService } from '../services/MovementCalcService';
+import { NodeType } from '../components/Path';
+import { PathService } from '../services/PathService';
 
 export type GameDeckContextType = {
   makeShot: (initPosition: Coordinates, angle: number, color?: Colors) => void;
@@ -67,7 +71,7 @@ export const GameDeckContextProviderComponent: FunctionComponent<GameDeckContext
           // console.log(spawnCoordinates);
           setTargetBalls(targetBalls => [
             ...targetBalls,
-            { color: getRandomColor(), angle: 180, destroy, id, position: spawnCoordinates },
+            { color: getRandomColor(), angle: 90, destroy, id, position: spawnCoordinates },
           ]);
         })
       )
@@ -87,6 +91,12 @@ export const GameDeckContextProviderComponent: FunctionComponent<GameDeckContext
         map(() => {
           setTargetBalls(targetBalls =>
             targetBalls.map(targetBall => {
+              // const closestPathNode = PATH_NODES.reduce<NodeType | undefined>((closestNode, node) => {
+              //   if (!closestNode) return node;
+              //   const distance = MovementCalcService.calcDistance(targetBall.position, node.coordinates);
+              //   return closestNode;
+              // }, undefined);
+
               // const newAngle = destroyCoordinates.targetBall.position;
               return {
                 ...targetBall,
